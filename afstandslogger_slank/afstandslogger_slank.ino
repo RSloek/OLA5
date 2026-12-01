@@ -110,6 +110,8 @@ void sendTilServer() {
   http.begin(klient, SERVER_URL);
   http.setTimeout(3000);
   http.addHeader("Content-Type", "application/json");
+  Serial.println("JSON pakke der er sendt");
+  Serial.println(json);
   int kode = http.POST(json);
   http.end();
 

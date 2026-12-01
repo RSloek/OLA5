@@ -18,7 +18,8 @@ library(RMariaDB)
 #* Modtag en pakke målinger fra NodeMCU'en
 #* @post /maalinger
 function(req, res, location = "ukendt", measured_at = NULL, distance_cm = NULL) {
-
+  
+  print(req$postBody)
   # 1) Lav en tabel med én række pr. måling.
   #    'timestamp' udfylder MySQL selv (tidspunktet hvor rækken kommer ind).
   data <- data.frame(
@@ -26,7 +27,7 @@ function(req, res, location = "ukendt", measured_at = NULL, distance_cm = NULL) 
     distance_cm = as.numeric(distance_cm),   # null fra NodeMCU bliver til NA -> NULL i MySQL
     measured_at = as.numeric(measured_at)    # millisekunder siden 1970
   )
-
+  
   # 2) Gem i databasen
   con <- dbConnect(MariaDB(),
                    dbname   = Sys.getenv("DB_NAVN"),
