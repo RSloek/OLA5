@@ -19,6 +19,7 @@ library(RMariaDB)
 #* @post /maalinger
 function(req, res, location = "ukendt", measured_at = NULL, distance_cm = NULL) {
   
+  print("JSON modtaget")
   print(req$postBody)
   # 1) Lav en tabel med én række pr. måling.
   #    'timestamp' udfylder MySQL selv (tidspunktet hvor rækken kommer ind).
