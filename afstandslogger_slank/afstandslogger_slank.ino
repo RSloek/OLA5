@@ -90,7 +90,12 @@ void gemMaaling() {
 void sendTilServer() {
   if (koAntal == 0) return;
 
-  String json = "{\"location\":\"" + String(ESP.getChipId()) + "\",\"measured_at\":[";
+  String json = 
+  "{\"location\":\"" + String(ESP.getChipId()) + 
+
+  "\",\"hej\":\"" + "12345" + 
+
+  "\",\"measured_at\":[";
   for (int i = 0; i < koAntal; i++) {
     if (i > 0) json += ",";
     char ms[4];
@@ -98,6 +103,7 @@ void sendTilServer() {
     json += String(koSekunder[i]);   // sekunder ...
     json += ms;                      // ... + 3 cifre = millisekunder siden 1970
   }
+
   json += "],\"distance_cm\":[";
   for (int i = 0; i < koAntal; i++) {
     if (i > 0) json += ",";
