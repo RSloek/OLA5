@@ -92,9 +92,6 @@ void sendTilServer() {
 
   String json = 
   "{\"location\":\"" + String(ESP.getChipId()) + 
-
-  "\",\"hej\":\"" + "12345" + 
-
   "\",\"measured_at\":[";
   for (int i = 0; i < koAntal; i++) {
     if (i > 0) json += ",";
